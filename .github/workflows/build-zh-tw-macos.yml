@@ -13,6 +13,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Install validation dependency
+        run: brew install ripgrep
       - name: Build and verify Taiwan Traditional Chinese DMGs
         run: bash scripts/build-zh-tw-artifacts.sh
       - name: Upload Taiwan macOS packages
