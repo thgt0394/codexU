@@ -337,7 +337,7 @@ codexU 的核心設計是 **Local-first**。
 
 ### 系統需求
 
-- macOS 13 或以上。
+- macOS 13 或更新版本。
 - Mac 上已有 Codex。
 - 如果要看 Quota，需要 Codex 已登入可用帳號。
 - 至少使用過一次 Codex，讓本機資料庫存在。
@@ -413,6 +413,12 @@ bash scripts/build-zh-tw-artifacts.sh
 6. 分別產生 Apple Silicon 與 Intel DMG。
 7. 驗證 DMG、架構、codesign 與 SHA-256。
 8. 把最後成品放到 `dist/`。
+
+Intel 交叉編譯目標仍沿用上游相容性基準：
+
+```sh
+TARGET_TRIPLE="x86_64-apple-macos13.0"
+```
 
 成品例如：
 
