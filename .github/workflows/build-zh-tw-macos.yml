@@ -1,0 +1,29 @@
+name: Build zh-TW macOS packages
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macos-zh-tw:
+    runs-on: macos-14
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install validation dependency
+        run: brew install ripgrep
+      - name: Build and verify Taiwan Traditional Chinese DMGs
+        run: bash scripts/build-zh-tw-artifacts.sh
+      - name: Upload Taiwan macOS packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: codexu-zh-tw-macos-${{ github.sha }}
+          path: |
+            dist/codexU-*-mac-arm64.dmg
+            dist/codexU-*-mac-arm64.dmg.sha256
+            dist/codexU-*-mac-x86_64.dmg
+            dist/codexU-*-mac-x86_64.dmg.sha256
+          if-no-files-found: error
